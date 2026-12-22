@@ -25,6 +25,7 @@ node --env-file=.env server.js
 Open [http://127.0.0.1:3000/](http://127.0.0.1:3000/).
 
 ## Demo profile
+Open the [live demo](https://twiggy-genie-wztq.onrender.com) and sign in with the demo account below.
 
 The local demo profile uses Hyderabad, a vegetarian diet, a peanut allergen and a ₹500 budget. On a fresh database, first create this demo account using the signup form and a mock delivery address.
 

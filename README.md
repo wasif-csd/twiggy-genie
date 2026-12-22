@@ -96,7 +96,7 @@ One spicy vegetarian request stopped before preview even though a matching dish 
 
 Host the app as a single Node service. Set `HOST=0.0.0.0`, supply the database and Groq variables in the host dashboard, and set `APP_ORIGIN` to the public HTTPS origin. The host can inject `PORT`. Use `npm ci` to build and `node server.js` to start when the host supplies the environment variables directly.
 
-Apply `schema.sql` to the target database before startup. Verify the app URL from a fresh browser session and `/mcp` using a test token. The documented baseline is local and a public deployment URL is still pending.
+Apply `schema.sql` to the target database before startup. Verify the app URL from a fresh browser session and `/mcp` using a test token. The documented baseline is local and [Live Demo](https://twiggy-genie-wztq.onrender.com).
 
 ## AI usage log
 

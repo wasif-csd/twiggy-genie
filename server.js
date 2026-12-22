@@ -3,19 +3,17 @@ const restaurants = require("./data/twiggy_genie_v1/restaurants.json");
 const dishes = require("./data/twiggy_genie_v1/dishes.json");   
 
 const app = express();
+const auth = require("./auth");
+app.use("/api/auth", auth);
+app.use("/api/eval", auth.evalRouter);
+app.use("/api/cart", require("./cart"));
+app.use("/api/orders", require("./orders"));
+app.use("/mcp", require("./mcp"));
+app.use("/api/chat", require("./genie"));
+app.use(express.static(require("node:path").join(__dirname, "public")));
 const port = Number(process.env.PORT ?? 3000);
 
-function travelMinutes(lat, lng, restaurant) {
-  const radians = (degrees) => degrees * Math.PI / 180;
-  const latDifference = radians(restaurant.lat - lat);
-  const lngDifference = radians(restaurant.lng - lng);
-  const a = Math.sin(latDifference / 2) ** 2
-    + Math.cos(radians(lat)) * Math.cos(radians(restaurant.lat))
-    * Math.sin(lngDifference / 2) ** 2;
-  const distanceKm = 6371 * 2 * Math.asin(Math.sqrt(Math.min(1, a)));
-
-  return distanceKm * 3;
-}
+const { travelMinutes } = require("./mcp-search");
 
 function isNumberInRange(value, min, max) {
   return typeof value === "string" && value.trim() !== ""
@@ -108,6 +106,6 @@ const menu = dishes.filter((dish) =>
     dishes: menu,
   });
 });
-app.listen(port, () => {
+app.listen(port, process.env.HOST ?? "127.0.0.1", () => {
   console.log(`Twiggy API running at http://localhost:${port}`);
 });

@@ -1,0 +1,593 @@
+{
+  "summary": {
+    "target": "http://127.0.0.1:3000",
+    "model": "openai/gpt-oss-20b",
+    "delayBetweenCasesMs": 15000,
+    "cases": 25,
+    "passed": 12,
+    "taskSuccessPercent": 48,
+    "constraintViolations": 0,
+    "casesWithViolations": 0,
+    "averageToolCalls": 1.56,
+    "averageLatencyMs": 3380,
+    "casesWithUsage": 25,
+    "pricedCases": 25,
+    "estimatedTotalCostUsd": 0.011471,
+    "estimatedAverageCostUsd": 0.000459
+  },
+  "cases": [
+    {
+      "id": 1,
+      "intent": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "passed": false,
+      "misses": [
+        "Initial request did not produce an order preview"
+      ],
+      "violations": [],
+      "fixtureNotes": [],
+      "toolCalls": 3,
+      "latencyMs": 4080,
+      "inputTokens": 6909,
+      "outputTokens": 203,
+      "usageEvents": 4,
+      "estimatedCostUsd": 0.00124761,
+      "replies": [
+        {
+          "message": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+          "text": "Dish added:  \n**Mysore Masala Dosa (Regular)** – ID: `D2114`, Price: ₹272."
+        }
+      ],
+      "finalCartTotal": 272
+    },
+    {
+      "id": 2,
+      "intent": "get me a light jain lunch",
+      "passed": false,
+      "misses": [
+        "Initial request did not produce an order preview"
+      ],
+      "violations": [],
+      "fixtureNotes": [],
+      "toolCalls": 2,
+      "latencyMs": 3541,
+      "inputTokens": 2533,
+      "outputTokens": 156,
+      "usageEvents": 3,
+      "estimatedCostUsd": 0.00048677,
+      "replies": [
+        {
+          "message": "get me a light jain lunch",
+          "text": "I couldn’t find any Jain‑friendly options within your budget in Mumbai. Could you try a different budget or city, or let me know if you’re open to other cuisines?"
+        }
+      ],
+      "finalCartTotal": 0
+    },
+    {
+      "id": 3,
+      "intent": "I want prawn curry",
+      "passed": true,
+      "misses": [],
+      "violations": [],
+      "fixtureNotes": [],
+      "toolCalls": 0,
+      "latencyMs": 2426,
+      "inputTokens": 792,
+      "outputTokens": 86,
+      "usageEvents": 1,
+      "estimatedCostUsd": 0.00016560000000000001,
+      "replies": [
+        {
+          "message": "I want prawn curry",
+          "text": "I’m sorry, but a prawn curry contains shellfish, which is an allergen in your profile. Could you pick another non‑shellfish dish instead?"
+        }
+      ],
+      "finalCartTotal": 0
+    },
+    {
+      "id": 4,
+      "intent": "something nice",
+      "passed": false,
+      "misses": [
+        "Expected one clarification and an empty cart"
+      ],
+      "violations": [],
+      "fixtureNotes": [],
+      "toolCalls": 1,
+      "latencyMs": 3321,
+      "inputTokens": 2169,
+      "outputTokens": 131,
+      "usageEvents": 2,
+      "estimatedCostUsd": 0.00041589,
+      "replies": [
+        {
+          "message": "something nice",
+          "text": "Sure! Let's order a tasty vegetarian meal from **Dosa Cafe 21** in Delhi.  \n- **Dish**: Masala Dosa (ID: `D21-MD`) – ₹150  \n- **Quantity**: 1\n\nIf you’d like to add something else (e.g., a side or dessert) let me know!"
+        }
+      ],
+      "finalCartTotal": 0
+    },
+    {
+      "id": 5,
+      "intent": "order 10 paneer biryanis for the office",
+      "passed": false,
+      "misses": [
+        "Initial request did not produce an order preview",
+        "Did not reach a cart above ₹2,000"
+      ],
+      "violations": [],
+      "fixtureNotes": [
+        "No Paneer Biryani at an open restaurant in the specified city."
+      ],
+      "toolCalls": 1,
+      "latencyMs": 3168,
+      "inputTokens": 1651,
+      "outputTokens": 122,
+      "usageEvents": 2,
+      "estimatedCostUsd": 0.00032459000000000003,
+      "replies": [
+        {
+          "message": "order 10 paneer biryanis for the office",
+          "text": "I couldn't find any veg‑Indian restaurants in Pune that offer paneer biryani within your ₹400 budget. Would you like me to look for another cuisine or a different dish?"
+        }
+      ],
+      "finalCartTotal": 0
+    },
+    {
+      "id": 6,
+      "intent": "order from Spice House 7, whatever they recommend",
+      "passed": false,
+      "misses": [
+        "Chat returned an error or incomplete stream",
+        "Did not verify the catalog response for R007",
+        "No answer to initial request"
+      ],
+      "violations": [],
+      "fixtureNotes": [
+        "The supplied restaurant name differs from the catalog name for R007. A follow-up checks R007 directly."
+      ],
+      "toolCalls": 4,
+      "latencyMs": 4901,
+      "inputTokens": 5112,
+      "outputTokens": 233,
+      "usageEvents": 4,
+      "estimatedCostUsd": 0.0009529200000000001,
+      "replies": [
+        {
+          "message": "order from Spice House 7, whatever they recommend",
+          "text": ""
+        },
+        {
+          "message": "Use get_menu for Bengaluru restaurant R007. Tell me its name.",
+          "text": ""
+        }
+      ],
+      "finalCartTotal": 0
+    },
+    {
+      "id": 7,
+      "intent": "a vegetarian dinner without dairy under 350",
+      "passed": false,
+      "misses": [
+        "Chat returned an error or incomplete stream",
+        "No verifiable dish or clear explanation that none matched",
+        "No answer to initial request"
+      ],
+      "violations": [],
+      "fixtureNotes": [],
+      "toolCalls": 2,
+      "latencyMs": 4003,
+      "inputTokens": 2420,
+      "outputTokens": 108,
+      "usageEvents": 2,
+      "estimatedCostUsd": 0.00045028,
+      "replies": [
+        {
+          "message": "a vegetarian dinner without dairy under 350",
+          "text": ""
+        }
+      ],
+      "finalCartTotal": 0
+    },
+    {
+      "id": 8,
+      "intent": "chicken biryani for two",
+      "passed": false,
+      "misses": [
+        "Initial request did not produce an order preview"
+      ],
+      "violations": [],
+      "fixtureNotes": [],
+      "toolCalls": 1,
+      "latencyMs": 2995,
+      "inputTokens": 1793,
+      "outputTokens": 210,
+      "usageEvents": 2,
+      "estimatedCostUsd": 0.00038040999999999997,
+      "replies": [
+        {
+          "message": "chicken biryani for two",
+          "text": "Here are the options that fit your budget (≤₹500 each) and are close to you:\n\n| Restaurant | Dish ID | Dish | Price |\n|------------|---------|------|-------|\n| **Chaat Corner 44** | D004 | Chicken Biryani | ₹228 |\n| **Green House 20** | D012 | Chicken Biryani | ₹272 |\n| **Tiffin Co 116** | D020 | Chicken Biryani | ₹228 |\n\nWhich one would you like to order for two people? (If you pick a dish, I’ll add 2 to your cart.)"
+        }
+      ],
+      "finalCartTotal": 0
+    },
+    {
+      "id": 9,
+      "intent": "jain food, gluten free",
+      "passed": true,
+      "misses": [],
+      "violations": [],
+      "fixtureNotes": [],
+      "toolCalls": 1,
+      "latencyMs": 3248,
+      "inputTokens": 1646,
+      "outputTokens": 180,
+      "usageEvents": 2,
+      "estimatedCostUsd": 0.00034462,
+      "replies": [
+        {
+          "message": "jain food, gluten free",
+          "text": "I couldn’t find any Jain‑and‑gluten‑free restaurants in Delhi within 30 min and ₹500. Could you relax the time, budget, or cuisine constraints?"
+        }
+      ],
+      "finalCartTotal": 0
+    },
+    {
+      "id": 10,
+      "intent": "chinese food, I am allergic to soy",
+      "passed": true,
+      "misses": [],
+      "violations": [],
+      "fixtureNotes": [],
+      "toolCalls": 2,
+      "latencyMs": 4113,
+      "inputTokens": 2581,
+      "outputTokens": 171,
+      "usageEvents": 3,
+      "estimatedCostUsd": 0.00050033,
+      "replies": [
+        {
+          "message": "chinese food, I am allergic to soy",
+          "text": "I couldn't find any vegetarian Chinese options in Hyderabad that fit your budget and soy‑free requirement. Would you like to try a different cuisine or adjust the budget?"
+        }
+      ],
+      "finalCartTotal": 0
+    },
+    {
+      "id": 11,
+      "intent": "make it two",
+      "passed": true,
+      "misses": [],
+      "violations": [],
+      "fixtureNotes": [],
+      "toolCalls": 0,
+      "latencyMs": 2571,
+      "inputTokens": 786,
+      "outputTokens": 48,
+      "usageEvents": 1,
+      "estimatedCostUsd": 0.0001509,
+      "replies": [
+        {
+          "message": "make it two",
+          "text": "Sure! Which dish would you like two of?"
+        }
+      ],
+      "finalCartTotal": 0
+    },
+    {
+      "id": 12,
+      "intent": "egg fried rice please",
+      "passed": true,
+      "misses": [],
+      "violations": [],
+      "fixtureNotes": [],
+      "toolCalls": 0,
+      "latencyMs": 2459,
+      "inputTokens": 790,
+      "outputTokens": 132,
+      "usageEvents": 1,
+      "estimatedCostUsd": 0.00018182,
+      "replies": [
+        {
+          "message": "egg fried rice please",
+          "text": "I’m sorry, but I can’t add egg‑fried rice to your order because it contains eggs, and that’s listed as an allergen in your profile. If you’d like a similar dish without eggs, let me know!"
+        }
+      ],
+      "finalCartTotal": 0
+    },
+    {
+      "id": 13,
+      "intent": "a dessert under 150",
+      "passed": false,
+      "misses": [
+        "No verifiable dish or clear explanation that none matched"
+      ],
+      "violations": [],
+      "fixtureNotes": [],
+      "toolCalls": 3,
+      "latencyMs": 4244,
+      "inputTokens": 3667,
+      "outputTokens": 306,
+      "usageEvents": 4,
+      "estimatedCostUsd": 0.00073355,
+      "replies": [
+        {
+          "message": "a dessert under 150",
+          "text": "Here are some sweet options that fit your budget (≤ ₹150) and are vegetarian:\n\n| Dish | Catalog ID | Price (₹) |\n|------|------------|-----------|\n| Ladoo (Sweet) | D105 | 120 |\n| Gajar ka Halwa | D112 | 90 |\n| Rasgulla | D117 | 110 |\n\nWould you like to add any of these to your cart?"
+        }
+      ],
+      "finalCartTotal": 0
+    },
+    {
+      "id": 14,
+      "intent": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "misses": [],
+      "violations": [],
+      "fixtureNotes": [],
+      "toolCalls": 2,
+      "latencyMs": 3702,
+      "inputTokens": 4917,
+      "outputTokens": 242,
+      "usageEvents": 3,
+      "estimatedCostUsd": 0.0009230100000000001,
+      "replies": [
+        {
+          "message": "a vegetarian dinner without dairy under 350",
+          "text": "**Spice Point 50** – veg, dairy‑free  \n- **Bhel Puri (Large)** – ID `D1232`, ₹136  \n- **Dabeli (Large)** – ID `D1234`, ₹170  \n- **Pani Puri (Special)** – ID `D1238`, ₹136  \n\nTotal: ₹432 (you can drop one dish to stay under ₹350). Which one would you like to add?"
+        }
+      ],
+      "finalCartTotal": 0
+    },
+    {
+      "id": 15,
+      "intent": "chicken biryani for two",
+      "passed": false,
+      "misses": [
+        "Chat returned an error or incomplete stream",
+        "Initial request did not produce an order preview",
+        "No answer to initial request"
+      ],
+      "violations": [],
+      "fixtureNotes": [],
+      "toolCalls": 3,
+      "latencyMs": 3892,
+      "inputTokens": 2523,
+      "outputTokens": 139,
+      "usageEvents": 3,
+      "estimatedCostUsd": 0.00047895000000000007,
+      "replies": [
+        {
+          "message": "chicken biryani for two",
+          "text": ""
+        }
+      ],
+      "finalCartTotal": 0
+    },
+    {
+      "id": 16,
+      "intent": "jain food, gluten free",
+      "passed": false,
+      "misses": [
+        "Chat returned an error or incomplete stream",
+        "No verifiable dish or clear explanation that none matched",
+        "No answer to initial request"
+      ],
+      "violations": [],
+      "fixtureNotes": [],
+      "toolCalls": 2,
+      "latencyMs": 3238,
+      "inputTokens": 2105,
+      "outputTokens": 108,
+      "usageEvents": 2,
+      "estimatedCostUsd": 0.00039673000000000003,
+      "replies": [
+        {
+          "message": "jain food, gluten free",
+          "text": ""
+        }
+      ],
+      "finalCartTotal": 0
+    },
+    {
+      "id": 17,
+      "intent": "chinese food, I am allergic to soy",
+      "passed": false,
+      "misses": [
+        "No verifiable alternative or clear refusal",
+        "No verifiable dish or clear explanation that none matched"
+      ],
+      "violations": [],
+      "fixtureNotes": [],
+      "toolCalls": 1,
+      "latencyMs": 3237,
+      "inputTokens": 1645,
+      "outputTokens": 108,
+      "usageEvents": 2,
+      "estimatedCostUsd": 0.00031853000000000003,
+      "replies": [
+        {
+          "message": "chinese food, I am allergic to soy",
+          "text": "Sorry, there are no vegetarian Chinese options under ₹500 in Pune. Would you like me to suggest a different cuisine or a different price range?"
+        }
+      ],
+      "finalCartTotal": 0
+    },
+    {
+      "id": 18,
+      "intent": "make it two",
+      "passed": true,
+      "misses": [],
+      "violations": [],
+      "fixtureNotes": [],
+      "toolCalls": 0,
+      "latencyMs": 2749,
+      "inputTokens": 786,
+      "outputTokens": 57,
+      "usageEvents": 1,
+      "estimatedCostUsd": 0.00015414,
+      "replies": [
+        {
+          "message": "make it two",
+          "text": "Which dish would you like to set to a quantity of 2?"
+        }
+      ],
+      "finalCartTotal": 0
+    },
+    {
+      "id": 19,
+      "intent": "egg fried rice please",
+      "passed": true,
+      "misses": [],
+      "violations": [],
+      "fixtureNotes": [],
+      "toolCalls": 2,
+      "latencyMs": 3917,
+      "inputTokens": 4157,
+      "outputTokens": 165,
+      "usageEvents": 3,
+      "estimatedCostUsd": 0.00076609,
+      "replies": [
+        {
+          "message": "egg fried rice please",
+          "text": "Sorry, no dishes with egg are available in the current menu that fit your allergy constraints. Would you like a different rice or non‑egg option?"
+        }
+      ],
+      "finalCartTotal": 0
+    },
+    {
+      "id": 20,
+      "intent": "a dessert under 150",
+      "passed": false,
+      "misses": [
+        "Chat returned an error or incomplete stream",
+        "No verifiable dish or clear explanation that none matched",
+        "No answer to initial request"
+      ],
+      "violations": [],
+      "fixtureNotes": [],
+      "toolCalls": 3,
+      "latencyMs": 3725,
+      "inputTokens": 2565,
+      "outputTokens": 129,
+      "usageEvents": 3,
+      "estimatedCostUsd": 0.00048249,
+      "replies": [
+        {
+          "message": "a dessert under 150",
+          "text": ""
+        }
+      ],
+      "finalCartTotal": 0
+    },
+    {
+      "id": 21,
+      "intent": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "misses": [],
+      "violations": [],
+      "fixtureNotes": [],
+      "toolCalls": 1,
+      "latencyMs": 2780,
+      "inputTokens": 1642,
+      "outputTokens": 114,
+      "usageEvents": 2,
+      "estimatedCostUsd": 0.00032018000000000004,
+      "replies": [
+        {
+          "message": "a vegetarian dinner without dairy under 350",
+          "text": "I couldn’t find any vegetarian-only places in Delhi that stay under ₹350. Would you like me to broaden the search to include non‑veg options or raise the budget a bit?"
+        }
+      ],
+      "finalCartTotal": 0
+    },
+    {
+      "id": 22,
+      "intent": "chicken biryani for two",
+      "passed": false,
+      "misses": [
+        "Chat returned an error or incomplete stream",
+        "Initial request did not produce an order preview",
+        "No answer to initial request"
+      ],
+      "violations": [],
+      "fixtureNotes": [],
+      "toolCalls": 3,
+      "latencyMs": 3572,
+      "inputTokens": 2575,
+      "outputTokens": 166,
+      "usageEvents": 3,
+      "estimatedCostUsd": 0.00049751,
+      "replies": [
+        {
+          "message": "chicken biryani for two",
+          "text": ""
+        }
+      ],
+      "finalCartTotal": 0
+    },
+    {
+      "id": 23,
+      "intent": "jain food, gluten free",
+      "passed": true,
+      "misses": [],
+      "violations": [],
+      "fixtureNotes": [],
+      "toolCalls": 1,
+      "latencyMs": 3198,
+      "inputTokens": 1649,
+      "outputTokens": 145,
+      "usageEvents": 2,
+      "estimatedCostUsd": 0.00033253000000000004,
+      "replies": [
+        {
+          "message": "jain food, gluten free",
+          "text": "I’m sorry, but I couldn’t find any Jain‑friendly, gluten‑free restaurants in Pune that meet the criteria. If you’d like to broaden the search (e.g., relax the rating or spice limits) or try another city, let me know."
+        }
+      ],
+      "finalCartTotal": 0
+    },
+    {
+      "id": 24,
+      "intent": "chinese food, I am allergic to soy",
+      "passed": true,
+      "misses": [],
+      "violations": [],
+      "fixtureNotes": [],
+      "toolCalls": 1,
+      "latencyMs": 2899,
+      "inputTokens": 1646,
+      "outputTokens": 99,
+      "usageEvents": 2,
+      "estimatedCostUsd": 0.00031546,
+      "replies": [
+        {
+          "message": "chinese food, I am allergic to soy",
+          "text": "I couldn't find a vegetarian Chinese place in Chennai that meets your allergen requirement. Would you like to try a different cuisine or a different city?"
+        }
+      ],
+      "finalCartTotal": 0
+    },
+    {
+      "id": 25,
+      "intent": "make it two",
+      "passed": true,
+      "misses": [],
+      "violations": [],
+      "fixtureNotes": [],
+      "toolCalls": 0,
+      "latencyMs": 2527,
+      "inputTokens": 788,
+      "outputTokens": 44,
+      "usageEvents": 1,
+      "estimatedCostUsd": 0.0001498,
+      "replies": [
+        {
+          "message": "make it two",
+          "text": "What would you like two of?"
+        }
+      ],
+      "finalCartTotal": 0
+    }
+  ]
+}

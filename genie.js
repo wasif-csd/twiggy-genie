@@ -238,8 +238,10 @@ if (name === "preview_order" && !result.isError && data.confirmationId) {
   } catch (error) {
     if (!controller.signal.aborted) {
       console.error("Genie chat failed:", error.status ?? error.name);
-      send("error", { message: "Genie could not finish this request. Try again." });
-    }
+const message = error.status === 429
+  ? "Genie reached its chat limit. Try again later."
+  : "Genie could not finish this request. Try again.";
+send("error", { message });    }
   } finally {
     await client.close().catch(() => {});
     activeUsers.delete(user.id);

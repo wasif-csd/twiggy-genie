@@ -59,7 +59,16 @@ function registerSearchTool(server, user) {
       return { isError: true, content: [{ type: "text", text: "Provide both lat and lng for a location-specific ETA." }] };
     }
 
-    const city = (filters.city ?? user.city).toLowerCase();
+        const city = user.city.toLowerCase();
+    if (filters.city && filters.city.toLowerCase() !== city) {
+      return {
+        isError: true,
+        content: [{
+          type: "text",
+          text: "Search is limited to your delivery city: " + user.city + ".",
+        }],
+      };
+    }
     const cityRestaurants = restaurants.filter((restaurant) => restaurant.city.toLowerCase() === city);
     const etaBasis = filters.lat === undefined ? "city_average" : "provided_coordinates";
     const results = [];

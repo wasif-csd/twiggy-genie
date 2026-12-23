@@ -37,7 +37,15 @@ function registerMenuTool(server, user) {
     if (!restaurant) {
       return { isError: true, content: [{ type: "text", text: "Restaurant not found." }] };
     }
-
+    if (restaurant.city !== user.city) {
+      return {
+        isError: true,
+        content: [{
+          type: "text",
+          text: "This restaurant is outside the delivery city. Search in " + user.city + " instead.",
+        }],
+      };
+    }
     const menu = dishes.filter((dish) => {
       if (dish.restaurant_id !== restaurant.id) return false;
       if (max_price !== undefined && dish.price > max_price) return false;
